@@ -1,0 +1,56 @@
+<section class="courses-manager">
+  <header class="courses-manager__header">
+    <h1>Керування курсами</h1>
+    <p>Додавання та видалення курсів через BehaviorSubject</p>
+  </header>
+
+  <form class="course-form" [formGroup]="courseForm" (ngSubmit)="onSubmit()">
+    <h2 class="course-form__title">Новий курс</h2>
+
+    <label class="course-form__field" for="course-title">
+      <span>Назва</span>
+      <input id="course-title" type="text" formControlName="title" />
+    </label>
+
+    <label class="course-form__field" for="course-category">
+      <span>Категорія</span>
+      <input id="course-category" type="text" formControlName="category" />
+    </label>
+
+    <label class="course-form__field" for="course-duration">
+      <span>Тривалість (год.)</span>
+      <input id="course-duration" type="number" min="1" formControlName="duration" />
+    </label>
+
+    <button class="course-form__submit" type="submit" [disabled]="courseForm.invalid">
+      Додати курс
+    </button>
+  </form>
+
+  @if (courses$ | async; as courses) {
+    @if (courses.length) {
+      <ul class="course-list">
+        @for (course of courses; track course.id) {
+          <li class="course-card">
+            <div>
+              <h2 class="course-card__title">{{ course.title }}</h2>
+              <p class="course-card__meta">
+                <span>{{ course.category }}</span>
+                <span>{{ course.duration }} год.</span>
+              </p>
+            </div>
+            <button
+              class="course-card__delete"
+              type="button"
+              (click)="onDelete(course.id)"
+            >
+              Видалити
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="courses-manager__empty">Список курсів порожній.</p>
+    }
+  }
+</section>
